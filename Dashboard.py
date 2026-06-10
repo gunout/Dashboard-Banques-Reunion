@@ -175,7 +175,7 @@ class DashboardBancaireReunion:
             base_client = np.random.uniform(15000, 80000)
             
             for i, date in enumerate(dates):
-                # Tendances saisonnières + bruit
+                # CORRECTION: Initialiser toutes les variables à 0 par défaut
                 seasonal = 0.05 * np.sin(2 * np.pi * i / 365)
                 noise_deposit = np.random.normal(0, 0.03)
                 noise_lending = np.random.normal(0, 0.05)
@@ -185,11 +185,11 @@ class DashboardBancaireReunion:
                 covid_effect = 0
                 if date.year == 2020 and date.month <= 6:
                     covid_effect = -0.8
-                elif date.year >= 2022:
-                    # Remontée progressive des taux
+                
+                # Remontée progressive des taux (post-COVID)
+                inflation_effect = 0
+                if date.year >= 2022:
                     inflation_effect = 0.015 * (date.year - 2022) + 0.003 * date.month
-                else:
-                    inflation_effect = 0
                 
                 deposit_rate = max(0.1, base_deposit + seasonal + noise_deposit + covid_effect + inflation_effect)
                 lending_rate = max(2.0, base_lending + seasonal + noise_lending + covid_effect + inflation_effect)
